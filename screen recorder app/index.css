@@ -1,0 +1,31 @@
+body {
+  font: 14px "Open Sans", "Arial", sans-serif;
+  background-image: url(./img/img1.jpg);
+  background-size: cover;
+}
+
+.container {
+  margin: auto;
+
+  height: 800px;
+}
+
+video {
+  margin-top: 2px;
+  border: 1px solid black;
+
+  
+}
+
+.container h1{
+  text-align: center;
+  font-size: 52px;
+    background: url('./img/gif1.gif') no-repeat center center;
+    background-size: cover;
+    -webkit-background-clip: text;
+    -moz-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent; 
+    -moz-text-fill-color: transparent;
+}

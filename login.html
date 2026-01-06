@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Fusion App</title>
+<style>
+        .container{
+    border:2px solid black;
+    width:400px;
+    height:500px;
+   margin:20vh auto 0 auto;
+   background-color:rgb(189, 182, 182);
+   padding:30px;
+   border-radius: 20px;
+}
+.h1{
+    text-align: center;
+    color:brown;
+}
+.error{
+    color:rgb(229, 6, 6);
+    font-size: 16px;
+    margin-top: 5px;
+    }
+#button{
+    background-color: brown;
+    color:white;
+    padding:5px;
+    width:100%;
+    margin: 10px 0;
+    font-size: 15px;
+}
+.input-group{
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 10px;
+
+}
+.input-group input{
+    margin-top: 5px;
+    padding:5px;
+}
+.button{
+    margin-left: 180px;
+}
+    </style>
+
+</head>
+<body>
+    <div class="container">
+        <form id="form1" onsubmit="return validateform()">
+        <h1 class="h1">Login Form</h1>
+
+            <div class="input-group">
+                <label>UserName</label>
+                <input type="text" id="name" placeholder="Enter username...">
+                <div class="error" id="nameerror"></div>
+            </div>
+
+            <div class="input-group">
+                <label>Email Id</label>
+                <input type="email" id="email" placeholder="Enter your email id...">
+                <div class="error" id="emailerror"></div>
+            </div>
+
+            <div class="input-group">
+                <label>Contact Number</label>
+                <input type="text" id="number" placeholder="Enter your number...">
+                <div class="error" id="numerror"></div>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="pass" placeholder="Enter your password...">
+                <div class="error" id="passerror"></div>
+            </div>
+            <div class="button">
+            <a href="main.html"><button type="button" class="btn btn-info">Submit</button></a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function validateform() {
+  var username = document.getElementById("name").value.trim();
+  var email = document.getElementById("email").value.trim();
+  var number = document.getElementById("number").value.trim();
+  var password = document.getElementById("pass").value.trim();
+
+  var nameError = document.getElementById("nameerror");
+  var emailError = document.getElementById("emailerror");
+  var contactError = document.getElementById("numerror");
+  var passError = document.getElementById("passerror");
+
+  var isvalid=true;
+
+  nameError.innerHTML = "";
+  emailError.innerHTML = "";
+  contactError.innerHTML = "";
+  passError.innerHTML = "";}
+
+  if (username === "") {
+      nameError.innerHTML = "UserName is required";
+      console.log(nameError);
+      isvalid = false;
+      }
+
+  var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+      emailError.innerHTML = "Enter a valid email address.";
+      console.log(emailError);
+      isvalid= false;
+  }
+var numberRegex = /^\d{10}$/;
+  if (!numberRegex.test(number)) {
+    contactError.innerHTML = "Enter a valid 10-digit number for the contact.";
+    console.log(contactError);
+     isvalid=false;
+  }
+
+  var passwordRegex =  /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@.#$!%*?&])[A-Za-z\d@.#$!%*?&]{8,15}$/ ;
+  if (!passwordRegex.test(password)) {
+      passError.innerHTML = "Password should contain at least one digit, one lowercase letter, one uppercase letter, and be at least 8 characters long.";
+      console.log(passError);
+      isvalid=false;
+  }
+  if (isvalid) {
+  window.location.href = "main.html";
+}
+return isvalid;
+
+    </script> 
+   </body>
+</html>

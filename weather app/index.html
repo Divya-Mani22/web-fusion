@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div id="app" class="App">
+        <div class="SearchEngine">
+            <input type="text" id="city-input" placeholder="Enter city name" />
+            <button id="search-button"><i class="fas fa-search" style="font-size: 18px;"></i></button>
+        </div>
+        <div id="loading" style="display: none;">
+            <h4>Searching...</h4>
+        </div>
+        <div id="error" style="display: none;">
+            <span class="error-message">Sorry, city not found, please try again.</span>
+        </div>
+        <div id="weather-info" style="display: none;">
+            <h2 id="city-name"></h2>
+            <div id="current-date"></div>
+            <div id="temperature">
+                <img id="temp-icon" src="" alt="" />
+                <span id="current-temp"></span><sup id="temp-unit">°C</sup>
+            </div>
+            <p id="weather-description"></p>
+            <div class="weather-info">
+                <div>
+                    <i class="fas fa-wind"></i>
+                    <span id="wind-speed"></span> m/s
+                </div>
+                <div>
+                    <i class="fas fa-tint"></i>
+                    <span id="humidity"></span> %
+                </div>
+            </div>
+            <div class="forecast">
+                <h3>5-Day Forecast:</h3>
+                <div id="forecast-container"></div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
